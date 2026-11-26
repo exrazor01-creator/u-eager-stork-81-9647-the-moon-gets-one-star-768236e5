@@ -9,20 +9,28 @@ off with the excuse "just a phase" turns the lunar phases into a
 reviewer's complaint -- the word "phase" doing double duty as both the
 astronomy term and the classic brush-off. The opening "1 star." makes
 it read like a genuine one-star review rather than a slogan.
+
+The joke is Moon-only, not a generic complaint with the Moon swapped
+in: disappearing for days, returning thinner, and blaming "a phase"
+are all things only the Moon does. The grievance is the flakiness
+itself -- a celestial body that cannot be relied on to show up -- so
+the line reads like a real review of a bad service, not a poem about
+the night sky.
 """
 
 import os
 
-# One-star review of the Moon (109 characters, ASCII, single line).
-LINE = "1 star. Disappears for days with no notice, comes back thinner every time, and still calls it 'just a phase'."
+# One-star review of the Moon (103 characters, ASCII, single line).
+LINE = "1 star. Ghosts me for days with no warning, comes back thinner every time, and calls it 'just a phase'."
 
 
 def validate(text):
     """Check a review line meets the bounty limits.
 
     Raises ValueError unless text is a non-blank str of 1..120 ASCII
-    characters, on a single line, with no leading/trailing space and
-    no double spaces.
+    characters, on a single line, with no leading/trailing space, no
+    double spaces, and no tab characters (a tab would smuggle in
+    invisible whitespace the gate counts as part of the text).
     """
     if not isinstance(text, str):
         raise ValueError("text must be a str")
@@ -32,6 +40,8 @@ def validate(text):
         raise ValueError("text must be ASCII only")
     if "\n" in text or "\r" in text:
         raise ValueError("text must be a single line")
+    if "\t" in text:
+        raise ValueError("text must not contain tabs")
     if not text.strip():
         raise ValueError("text must not be blank")
     if text != text.strip():
